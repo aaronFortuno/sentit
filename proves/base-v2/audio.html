@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <base href="../../">
+  <title>Sentit · Prova dels controls d’àudio</title>
+  <link rel="icon" href="assets/sentit.svg">
+  <link rel="stylesheet" href="proves/base-v2/preview.css?v=0.13.0">
+  <link rel="stylesheet" href="proves/base-v2/shell.css?v=0.13.0">
+  <link rel="stylesheet" href="proves/base-v2/audio-rate.css?v=0.13.0">
+  <link rel="stylesheet" href="proves/base-v2/audio-study.css?v=0.13.0">
+  <script type="module" src="proves/base-v2/sentit-audio-study.js?v=0.13.0"></script>
+</head>
+<body data-project="sentit">
+  <a class="skip" href="proves/base-v2/audio.html#contingut">Ves al contingut</a>
+  <header class="of-header"><div class="of-bar preview-bar">
+    <a class="brand" href="./"><img src="assets/sentit.svg" width="34" height="34" alt=""><span>Sentit<span class="accent">.</span></span></a>
+    <div class="of-tools"><button id="audio-theme" type="button" aria-label="Mode fosc" aria-pressed="false">Mode fosc</button></div>
+  </div></header>
+  <main class="audio-study" id="contingut" tabindex="-1">
+    <div class="audio-study-main">
+      <nav aria-label="Altres proves"><a href="proves/base-v2/maquetador.html">Prova del maquetador</a></nav>
+      <header><p class="audio-study-kicker">Comprensió oral · S001</p><h1>El senyal de la ràdio</h1>
+      <p>La Laia i en Biel preparen un avís per a la ràdio de l’escola i proven com posar-se d’acord.</p></header>
+      <h2>Mostra de la fitxa</h2><ol><li>Quina activitat anuncien a la ràdio? Quin dia i en quin moment del dia es farà?</li><li>On es farà l’activitat finalment? Per què el lloc és diferent del que indica el cartell?</li><li>Què ha de portar qui hi vulgui participar? Per a què servirà el paper amb el nom?</li></ol>
+    </div>
+    <details class="audio-study-panel" open>
+      <summary>Àudio</summary>
+      <form id="audio-settings"><section data-audio-section="share"><div class="audio-study-actions"><a id="listening-link">Obre la vista d’escolta</a><button type="button" class="audio-study-button" id="copy-listening">Copia l’enllaç</button></div>
+      <p class="audio-study-note" id="copy-status" role="status"></p></section>
+      <section data-audio-section="sequence"><label class="audio-study-toggle"><input name="guided" type="checkbox" checked> Sessió pautada</label>
+      <fieldset id="session-phases" aria-label="Seqüència de la sessió">
+        <label class="audio-study-field">Lectura prèvia (s)<input type="number" name="reading" min="0" max="300" step="1" value="60" required></label>
+        <label class="audio-study-toggle"><input name="prepare" type="checkbox" checked> Locució inicial</label>
+        <div class="audio-study-grid"><label>Escoltes<select name="listens"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+          <label class="audio-study-field">Pausa entre escoltes (s)<input type="number" name="interval" min="0" max="300" step="1" value="30" required></label></div>
+        <label class="audio-study-toggle"><input name="repeat" type="checkbox" checked> Locució entre escoltes</label>
+      </fieldset></section>
+      <section data-audio-section="rate"><div data-audio-rate></div></section>
+      <section data-audio-section="options"><label class="audio-study-toggle"><input name="jingle" type="checkbox" checked> Sintonia inicial</label>
+        <label class="audio-study-field">Tria la sintonia<select name="jingleId"><option value="petita-descoberta">Petita descoberta</option><option value="fil-de-veu">Fil de veu</option><option value="pas-a-pas">Pas a pas</option><option value="ona-curta">Ona curta</option></select></label></section>
+      <section data-audio-section="preview"><h3>Preescolta</h3><div class="audio-study-play"><audio id="fragment" controls preload="metadata" aria-label="Escolta el relat"></audio></div>
+        <button type="button" class="audio-study-button" id="play-example">Prova la sessió sense les esperes</button>
+        <p id="play-status" class="audio-study-note" role="status"></p></section></form>
+    </details>
+  </main>
+  <footer class="of-footer"><div class="of-bar audio-study-actions"><p class="footer-context">Prova dels controls d’àudio · v0.13.0</p><a class="of-signature" href="https://ortogra.fi/">ortogra.fi</a></div></footer>
+</body>
+</html>

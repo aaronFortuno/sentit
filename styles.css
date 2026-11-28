@@ -207,7 +207,6 @@ summary { color: var(--quiet); cursor: pointer; }
 #session-fields .session-prompt input { width: 14px; min-height: 14px; height: 14px; margin: 0; padding: 0; accent-color: var(--green); }
 #session-fields .session-prompt:has(input:disabled) { opacity: .55; }
 #session-fields input:disabled { opacity: .55; }
-.speech-rate-row { display: grid; grid-template-columns: minmax(0,1fr) 83px; align-items: center; gap: 10px; color: var(--quiet); font-size: .8rem; }
 #session-editor select { min-width: 0; min-height: 32px; padding: 5px 7px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; }
 #worksheet-editor summary { color: var(--ink); font-weight: 650; font-size: .87rem; }
 #worksheet-format + .print-settings-group, #worksheet-editor .print-settings-group + .print-settings-group { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }

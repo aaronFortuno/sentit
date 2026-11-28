@@ -14,6 +14,12 @@
 - Situa el selector «Fitxa / Solucionari» a la capçalera de la vista prèvia, amb la bandera a la dreta dels controls. El zoom queda a la cantonada inferior dreta del visor. Situa l’acció d’imprimir al peu del lateral de format en escriptori i sota el visor en pantalles estretes.
 - Connecta la bandera al formulari de notificació del material obert. Si el visor mostra el solucionari, preselecciona la categoria corresponent. Mantén els avisos específics al costat de la pregunta o del reproductor, si escau.
 
+## Àudio
+
+- Al maquetador, situa Àudio al lateral dret. En pantalles estretes, dona-hi accés amb un control «Àudio» abans del visor.
+- Ordena les accions de compartir, la seqüència de l’activitat, la velocitat de la locució, les opcions pròpies i la preescolta. Mostra cadascun dels grups quan l’activitat el necessita.
+- Fes servir `mountAudioRate` per a la velocitat. Cada eina hi passa els valors que admet i els aplica al seu reproductor. Els temps d’espera s’expressen en segons reals o amb els perfils d’escriptura del dictat. La velocitat preserva el to de la veu i s’aplica al clip. En integrar el selector, conserva les velocitats vàlides dels enllaços i els ajustos desats.
+
 ## Preparació de versions
 
 - Classifica l’impacte abans de triar el número. **Pedaç** per a correccions compatibles, ajustos visuals acotats o tandes ordinàries de materials. **Menor** per a una funció compatible nova o un canvi rellevant del flux d’ús. **Major** per a una incompatibilitat amb el contracte públic i per declarar la primera versió estable `1.0.0`. Documenta el motiu i la migració pertinent. En una sèrie `0.x` encara inestable, registra la incompatibilitat i puja la menor si encara s’està definint el contracte.

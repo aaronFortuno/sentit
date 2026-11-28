@@ -2,6 +2,8 @@
 
 ## Pendent de publicar
 
+- El pilot incorpora el selector compartit de velocitat de la locució al lateral d’àudio, entre els ajustos de sessió i la sintonia.
+
 - El visor situa el selector de fitxa i solucionari i la bandera de notificació a la capçalera. El zoom és a sota a la dreta i es pot imprimir des del lateral esquerre o sota el visor en pantalles estretes.
 
 - El maquetador posa la tipografia, el cos de lletra, l’interlineat, l’espaiat i els marges al lateral esquerre, amb la mateixa amplada que al catàleg. Els quatre marges es poden ajustar i es conserven amb el maquetat de la comprensió.

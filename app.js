@@ -2,6 +2,7 @@ import { mountGalleryHelp, mountGallerySearch } from './ortografi-base/gallery-c
 import { createLanguagePreference, createThemePreference } from './ortografi-base/interface-preferences.js?v=0.10.0';
 import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.12.0';
 import { mountPreviewZoom } from './ortografi-base/preview-zoom.js?v=0.12.0';
+import { mountAudioRate } from './ortografi-base/audio-rate.js?v=0.13.0';
 import { printFields, syncPrintRange } from './ortografi-base/print-controls.js?v=0.11.0';
 import { localiseGalleryHelp } from './ortografi-base/gallery-help-copy.js?v=0.8.0';
 import { mountChangelog } from './ortografi-base/changelog.js?v=0.5.0';
@@ -9,7 +10,7 @@ import { mountLicense } from './ortografi-base/license.js?v=0.6.0';
 import { mountV4V } from './ortografi-base/v4v.js?v=0.4.0';
 import { activities, legacyActivities } from './catalogue.js';
 import { renderRepairPreview, renderVoicePreview } from './repair-preview.js?v=0.1.136';
-import { strings } from './locales.js?v=0.1.136&base=0.11.0';
+import { strings } from './locales.js?v=0.1.136&base=0.13.0';
 import { defaultFormat, imageOptions, maxLines, questionFormat, renderWorksheet, transcriptPosition } from './worksheet.js?v=0.1.136&base=0.11.0';
 import { clockTime, decodeSession, defaultSession, encodeSession, guidedPrompts, validRate, sessionJingles, validJingle } from './session.js';
 import { renderAudioResources } from './audio-resources.js';
@@ -70,6 +71,7 @@ formatForm.querySelector('[data-print-group="text"]').innerHTML = printFields('t
 }, { translations: true });
 formatForm.querySelector('[data-print-group="margins"]').innerHTML = printFields('margins', {}, { translations: true });
 const sessionEditor = byId('session-editor');
+const audioRate = mountAudioRate(sessionEditor.querySelector('[data-audio-rate]'), { id: 'audio-rate', locale: language });
 byId('audio-jingle-choice').replaceChildren(...sessionJingles.map(jingle => {
   const option = document.createElement('option'); option.value = jingle.id; option.textContent = jingle.title; return option;
 }));
@@ -301,7 +303,7 @@ function renderSessionEditor() {
     byId('session-prepare').disabled = session.reading === 0;
     byId('session-repeat').checked = session.repeat;
     byId('session-repeat').disabled = session.listens === 1;
-    byId('audio-rate').value = session.rate.toFixed(2);
+    audioRate.select.value = session.rate.toFixed(2);
     byId('audio-jingle').checked = session.jingle;
     byId('audio-jingle-choice').value = sessionJingles.some(jingle => jingle.id === session.jingleId) ? session.jingleId : defaultSession.jingleId;
     byId('audio-jingle-choice').disabled = !session.jingle;
@@ -466,6 +468,7 @@ function translate() {
   document.documentElement.lang = language;
   document.title = t('title');
   localisePreviewControls(workspace, language);
+  audioRate.localise(language);
   syncFormat();
   for (const element of document.querySelectorAll('[data-t]')) {
     const text = t(element.dataset.t);
@@ -525,7 +528,7 @@ function updateSession(event) {
       interval: byId('session-interval').valueAsNumber,
       prepare: byId('session-prepare').checked,
       repeat: byId('session-repeat').checked,
-      rate: Number(byId('audio-rate').value),
+      rate: Number(audioRate.select.value),
       jingle: byId('audio-jingle').checked,
       jingleId: byId('audio-jingle-choice').value,
     };

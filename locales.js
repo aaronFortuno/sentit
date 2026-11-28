@@ -308,7 +308,7 @@ export const strings = {
     audioAndPrint: 'Àudio i impressió', audioPreview: 'Escolta el fragment',
     audioPending: 'Àudio en preparació', audioPendingHint: 'L’àudio encara s’està preparant. Ja pots revisar i maquetar la fitxa i el solucionari.',
     durationPending: 'Durada pendent', estimatedDuration: (min, max) => `Prevista: ${min}–${max}`,
-    guidedMode: 'Sessió pautada', readingTime: 'Lectura prèvia (s)', listens: 'Escoltes', intervalTime: 'Pausa (s)',
+    guidedMode: 'Sessió pautada', readingTime: 'Lectura prèvia (s)', listens: 'Escoltes', intervalTime: 'Pausa entre escoltes (s)',
     preparePrompt: 'Locució inicial', repeatPrompt: 'Locució entre escoltes',
     paperPrompts: (prepare, repeat) => {
       if (prepare && repeat) return 'Locucions · inicial i entre escoltes';
@@ -681,7 +681,7 @@ export const strings = {
     audioAndPrint: 'Audio e impresión', audioPreview: 'Escuchar el fragmento',
     audioPending: 'Audio en preparación', audioPendingHint: 'El audio todavía se está preparando. Ya puedes revisar y maquetar la ficha y las soluciones.',
     durationPending: 'Duración pendiente', estimatedDuration: (min, max) => `Prevista: ${min}–${max}`,
-    guidedMode: 'Sesión pautada', readingTime: 'Lectura previa (s)', listens: 'Escuchas', intervalTime: 'Pausa (s)',
+    guidedMode: 'Sesión pautada', readingTime: 'Lectura previa (s)', listens: 'Escuchas', intervalTime: 'Pausa entre escuchas (s)',
     preparePrompt: 'Locución inicial', repeatPrompt: 'Locución entre escuchas',
     paperPrompts: (prepare, repeat) => {
       if (prepare && repeat) return 'Locuciones · inicial y entre escuchas';
