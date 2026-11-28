@@ -1,21 +1,40 @@
-import { radio } from '../../content/el-senyal-de-la-radio.js';
-import { initGuidedPlayer } from '../../guided-player.js';
-import { defaultSession, encodeSession, guidedPrompts } from '../../session.js';
-import { strings } from '../../locales.js';
-import { mountAudioRate } from './audio-rate.js?v=0.13.0';
-import { mountAudioStudy } from './audio-study.js?v=0.13.0';
+import { mountAudioRate } from './audio-rate.js?v=0.14.0';
+import { mountAudioStudy } from './audio-study.js?v=0.14.0';
+import { getStudyMaterial, studyLink } from './study-materials.js?v=0.14.0';
+import { mountStudyPlayback, sampleAudio, sentitStudySettings, sentitStudySteps } from './study-playback.js?v=0.14.0';
 
 const study = mountAudioStudy();
 const { form, play, progress } = study;
+const query = new URLSearchParams(location.search);
+const material = getStudyMaterial('sentit', query.get('material'));
 const { select: rate } = mountAudioRate(form.querySelector('[data-audio-rate]'));
 const phases = document.getElementById('session-phases');
 const fragment = document.getElementById('fragment');
-const previewText = play.textContent;
 const fields = form.elements;
-const t = strings.ca;
-fragment.src = radio.tracks.body;
+fragment.src = sampleAudio.recording;
 fragment.preservesPitch = true;
-let preview;
+document.querySelector('#audio-material-name').textContent = material.title;
+document.querySelector('#audio-material-code').textContent = material.code;
+document.querySelector('#audio-material-summary').textContent = material.summary;
+document.querySelector('#audio-material-back').href = studyLink('maquetador', material.code);
+for (const { prompt } of material.questions) {
+  const item = document.createElement('li');
+  item.textContent = prompt;
+  document.querySelector('#audio-material-questions').append(item);
+}
+
+if (query.has('p') || query.has('ritme') || query.has('jingle') || query.has('sintonia')) {
+  const saved = sentitStudySettings(query);
+  fields.guided.checked = saved.enabled;
+  fields.reading.value = saved.reading;
+  fields.listens.value = saved.listens;
+  fields.interval.value = saved.interval;
+  fields.prepare.checked = saved.prepare;
+  fields.repeat.checked = saved.repeat;
+  rate.value = saved.rate.toFixed(2);
+  fields.jingle.checked = saved.jingle;
+  fields.jingleId.value = saved.jingleId;
+}
 
 function seconds(input, fallback) {
   return Number.isFinite(input.valueAsNumber) && input.valueAsNumber >= 0 && input.valueAsNumber <= 300
@@ -24,24 +43,10 @@ function seconds(input, fallback) {
 
 function config() {
   return {
-    enabled: fields.guided.checked,
-    reading: seconds(fields.reading, defaultSession.reading),
-    listens: Number(fields.listens.value),
-    interval: seconds(fields.interval, defaultSession.interval),
-    prepare: fields.prepare.checked,
-    repeat: fields.repeat.checked,
-    rate: Number(rate.value),
-    jingle: fields.jingle.checked,
-    jingleId: fields.jingleId.value,
+    enabled: fields.guided.checked, reading: seconds(fields.reading, 60), interval: seconds(fields.interval, 30),
+    listens: Number(fields.listens.value), prepare: fields.prepare.checked, repeat: fields.repeat.checked,
+    rate: Number(rate.value), jingle: fields.jingle.checked, jingleId: fields.jingleId.value,
   };
-}
-
-function stopExample() {
-  preview?.dispose();
-  preview = null;
-  play.disabled = false;
-  play.textContent = previewText;
-  progress.textContent = '';
 }
 
 function sync() {
@@ -54,29 +59,21 @@ function sync() {
   fields.jingleId.disabled = !session.jingle;
   fragment.defaultPlaybackRate = session.rate;
   fragment.playbackRate = session.rate;
-
-  const url = new URL('./', document.baseURI);
-  url.searchParams.set('escolta', `ca-${radio.code}`);
-  if (session.enabled) url.searchParams.set('p', encodeSession(session));
-  if (session.rate !== 1) url.searchParams.set('ritme', rate.value);
+  const url = new URL(studyLink('escolta', material.code), document.baseURI);
+  if (session.enabled) {
+    const repeats = session.listens > 1;
+    const mask = Number(Boolean(session.reading && session.prepare)) + 2 * Number(repeats && session.repeat);
+    url.searchParams.set('p', [session.reading, session.listens, repeats ? session.interval : 0, mask].join('-'));
+  }
+  url.searchParams.set('ritme', rate.value);
   if (session.jingle) url.searchParams.set('sintonia', session.jingleId);
   else url.searchParams.set('jingle', '0');
   study.listening(url);
 }
 
-fragment.addEventListener('play', stopExample);
-play.addEventListener('click', () => {
-  fragment.pause();
-  if (!preview) {
-    const session = config();
-    preview = initGuidedPlayer(radio, session, guidedPrompts(radio), play, ({ action, status, number, busy }) => {
-      play.disabled = busy;
-      play.textContent = action === 'pause' ? 'Pausa la prova' : action === 'resume' ? 'Continua la prova' : previewText;
-      progress.textContent = status === 'sessionListening' ? t.sessionListening(number, session.enabled ? session.listens : 1) : t[status] ?? '';
-    }, undefined, { skipWaits: () => true, bindButton: false });
-  }
-  preview.toggle();
-});
-form.addEventListener('change', () => { fragment.pause(); stopExample(); sync(); });
-window.addEventListener('pagehide', () => { fragment.pause(); stopExample(); });
+const preview = mountStudyPlayback(play, progress, () => sentitStudySteps(config(), { skipWait: true }));
+fragment.addEventListener('play', () => preview.stop());
+play.addEventListener('click', () => fragment.pause());
+form.addEventListener('change', () => { fragment.pause(); preview.stop(); sync(); });
+window.addEventListener('pagehide', () => fragment.pause());
 sync();
