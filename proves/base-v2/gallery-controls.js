@@ -1,4 +1,4 @@
-import { mountDialog } from './dialog.js?v=0.12.0';
+import { mountDialog } from './dialog.js?v=0.13.0';
 
 const labels = {
   ca: { search: 'Cerca al catàleg', help: name => `Com funciona ${name}`, close: 'Tanca l’ajuda' },
