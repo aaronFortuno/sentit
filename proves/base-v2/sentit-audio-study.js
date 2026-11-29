@@ -1,7 +1,7 @@
-import { mountAudioRate } from './audio-rate.js?v=0.14.0';
-import { mountAudioStudy } from './audio-study.js?v=0.14.0';
-import { getStudyMaterial, studyLink } from './study-materials.js?v=0.14.0';
-import { mountStudyPlayback, sampleAudio, sentitStudySettings, sentitStudySteps } from './study-playback.js?v=0.14.0';
+import { mountAudioRate } from './audio-rate.js?v=0.14.1';
+import { mountAudioStudy } from './audio-study.js?v=0.14.1';
+import { getStudyMaterial, studyLink } from './study-materials.js?v=0.14.1';
+import { mountStudyPlayback, sampleAudio, sentitStudySettings, sentitStudySteps } from './study-playback.js?v=0.14.1';
 
 const study = mountAudioStudy();
 const { form, play, progress } = study;

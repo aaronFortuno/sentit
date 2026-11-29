@@ -1,3 +1,10 @@
+const backLabels = {
+  ca: { backCatalog: 'Torna al catàleg', backBuilder: 'Torna al preparador' },
+  es: { backCatalog: 'Vuelve al catálogo', backBuilder: 'Vuelve al preparador' },
+  gl: { backCatalog: 'Volver ao catálogo', backBuilder: 'Volver ao preparador' },
+  eu: { backCatalog: 'Itzuli katalogora', backBuilder: 'Itzuli prestaketa-pantailara' },
+};
+
 const controls = {
   ca: { document: 'Document', worksheet: 'Fitxa', answers: 'Solucionari', zoom: 'Zoom de la previsualització', out: 'Redueix el zoom', in: 'Amplia el zoom', fit: 'Ajusta a l’amplada', zoomValue: 'Nivell de zoom', report: 'Notifica un error' },
   es: { document: 'Documento', worksheet: 'Ficha', answers: 'Solucionario', zoom: 'Zoom de la vista previa', out: 'Reduce el zoom', in: 'Amplía el zoom', fit: 'Ajusta a la anchura', zoomValue: 'Nivel de zoom', report: 'Notifica un error' },
@@ -11,6 +18,13 @@ const zoomIcons = {
   in: icon('<path d="M5 12h14m-7-7v14"/>'),
   fit: icon('<path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/>'),
 };
+
+export function previewBack({ href, id, action, label = 'backCatalog' } = {}) {
+  const arrow = icon('<path d="m12 19-7-7 7-7M5 12h14"/>');
+  const attributes = `class="of-preview-icon of-preview-back" data-of-preview-label="${label}" aria-label="${backLabels.ca[label]}"${id ? ` id="${id}"` : ''}`;
+  return href ? `<a href="${href}" ${attributes}>${arrow}</a>`
+    : `<button type="button" ${attributes}${action ? ` data-action="${action}"` : ''}>${arrow}</button>`;
+}
 
 export function documentModes({ worksheetId, answersId } = {}) {
   return `<div class="of-preview-modes" data-of-preview-label="document" role="group" aria-label="Document">
@@ -33,11 +47,13 @@ export function zoomTools(classes = '') {
 
 export function localisePreviewControls(root, locale) {
   const copy = controls[locale] ?? controls.ca;
+  const back = backLabels[locale] ?? backLabels.ca;
   for (const control of root.querySelectorAll('[data-of-preview-mode]')) control.textContent = copy[control.dataset.ofPreviewMode];
   for (const control of root.querySelectorAll('[data-of-preview-label]')) {
-    const label = copy[control.dataset.ofPreviewLabel];
+    const key = control.dataset.ofPreviewLabel;
+    const label = copy[key] ?? back[key];
     control.setAttribute('aria-label', label);
-    if (control.matches('button')) control.title = label;
+    if (control.matches('button:not(.of-preview-back)')) control.title = label;
   }
 }
 
