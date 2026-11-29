@@ -4,15 +4,15 @@ import { createLanguagePreference, createThemePreference } from './ortografi-bas
 import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, previewBack, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.15.0';
 import { mountPreviewZoom } from './ortografi-base/preview-zoom.js?v=0.12.0';
 import { mountAudioRate } from './ortografi-base/audio-rate.js?v=0.13.0';
-import { printFields, syncPrintRange } from './ortografi-base/print-controls.js?v=0.11.0';
+import { printFields, printMarginDefaults, printMarginReset, syncPrintRange } from './ortografi-base/print-controls.js?v=0.16.0';
 import { localiseGalleryHelp } from './ortografi-base/gallery-help-copy.js?v=0.8.0';
 import { mountChangelog } from './ortografi-base/changelog.js?v=0.5.0';
 import { mountLicense } from './ortografi-base/license.js?v=0.6.0';
 import { mountV4V } from './ortografi-base/v4v.js?v=0.4.0';
 import { activities, legacyActivities } from './catalogue.js';
 import { renderRepairPreview, renderVoicePreview } from './repair-preview.js?v=0.1.136';
-import { strings } from './locales.js?v=0.1.136&base=0.13.0';
-import { defaultFormat, imageOptions, maxLines, questionFormat, renderWorksheet, transcriptPosition } from './worksheet.js?v=0.1.136&base=0.11.0';
+import { strings } from './locales.js?v=0.1.136&base=0.16.0';
+import { defaultFormat, imageOptions, maxLines, questionFormat, renderWorksheet, transcriptPosition } from './worksheet.js?v=0.1.136&base=0.16.0';
 import { clockTime, decodeSession, defaultSession, encodeSession, guidedPrompts, validRate, sessionJingles, validJingle } from './session.js';
 import { renderAudioResources } from './audio-resources.js';
 import { isPendingReview, needsReview } from './review.js';
@@ -65,12 +65,12 @@ const publicListenUrl = entry => listenUrl(entry, 'https://sentit.ortogra.fi/');
 const printLocale = entry => strings[entry.language] ?? strings.ca;
 const formatForm = byId('worksheet-format');
 formatForm.querySelector('[data-print-group="text"]').innerHTML = printFields('text', {
-  font: { id: 'sheet-font', options: '<option value="serif">Georgia</option><option value="sans">Arial</option><option value="verdana">Verdana</option>' },
+  font: { id: 'sheet-font' },
   size: { id: 'sheet-size', min: 10, max: 20, step: 1 },
   leading: { id: 'sheet-leading', min: 1, max: 1.8, step: .05 },
   spacing: { id: 'sheet-spacing', min: 2, max: 9, step: 1 },
 }, { translations: true });
-formatForm.querySelector('[data-print-group="margins"]').innerHTML = printFields('margins', {}, { translations: true });
+formatForm.querySelector('[data-print-group="margins"]').innerHTML = printFields('margins', {}, { translations: true }) + printMarginReset({ translations: true });
 const sessionEditor = byId('session-editor');
 const audioRate = mountAudioRate(sessionEditor.querySelector('[data-audio-rate]'), { id: 'audio-rate', locale: language });
 byId('audio-jingle-choice').replaceChildren(...sessionJingles.map(jingle => {
@@ -558,6 +558,11 @@ function updateFormat(event) {
 }
 formatForm.addEventListener('input', updateFormat);
 formatForm.addEventListener('change', updateFormat);
+formatForm.querySelector('[data-of-print-margin-reset]').addEventListener('click', () => {
+  Object.assign(format, printMarginDefaults);
+  syncFormat();
+  saveActivity();
+});
 formatForm.addEventListener('reset', event => {
   track('maqueta_fitxa',{code:selected?.code,llengua:selected?.language,bloc:'font',accio:'restableix'});
   event.preventDefault();

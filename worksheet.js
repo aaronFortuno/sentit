@@ -1,3 +1,4 @@
+import { printFonts, printMarginDefaults } from './ortografi-base/print-controls.js?v=0.16.0';
 import { clockTime } from './session.js';
 import { buildEvidence, evidenceQuestions, evidenceSegments } from './evidence.js';
 import { isPendingReview, isAudioReview, needsReview, reviewScript } from './review.js';
@@ -8,13 +9,7 @@ import { traditionSources } from './content/tradition-sources.js';
 
 export const defaultFormat = {
   font: 'serif', size: 12, spacing: 7, leading: 1.6,
-  marginTop: 15, marginRight: 17, marginBottom: 12, marginLeft: 17,
-};
-
-const fontStacks = {
-  serif: 'Georgia, serif',
-  sans: 'Arial, sans-serif',
-  verdana: 'Verdana, sans-serif',
+  ...printMarginDefaults,
 };
 
 export const maxLines = 12;
@@ -310,7 +305,7 @@ export function renderWorksheet(container, entry, format, settings, { answerKey,
   let content;
   container.replaceChildren();
   container.lang = entry.language;
-  container.style.setProperty('--sheet-font', fontStacks[format.font] ?? fontStacks.serif);
+  container.style.setProperty('--sheet-font', printFonts[format.font] ?? printFonts.serif);
   container.style.setProperty('--sheet-size', `${format.size}pt`);
   container.style.setProperty('--sheet-leading', format.leading);
   container.style.setProperty('--sheet-spacing', `${format.spacing}mm`);

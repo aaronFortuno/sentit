@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex">
   <title>Sentit · Prova de la base comuna</title>
   <link rel="icon" href="../../assets/sentit.svg">
-  <link rel="stylesheet" href="preview.css?v=0.15.0">
-  <link rel="stylesheet" href="shell.css?v=0.15.0">
-  <link rel="stylesheet" href="gallery.css?v=0.15.0">
-  <link rel="stylesheet" href="gallery-preview.css?v=0.15.0">
-  <link rel="stylesheet" href="print-studio.css?v=0.15.0"><link rel="stylesheet" href="print-study.css?v=0.15.0">
-  <script type="module" src="preview-ui.js?v=0.15.0"></script>
+  <link rel="stylesheet" href="preview.css?v=0.16.0">
+  <link rel="stylesheet" href="shell.css?v=0.16.0">
+  <link rel="stylesheet" href="gallery.css?v=0.16.0">
+  <link rel="stylesheet" href="gallery-preview.css?v=0.16.0">
+  <link rel="stylesheet" href="print-studio.css?v=0.16.0"><link rel="stylesheet" href="print-study.css?v=0.16.0">
+  <script type="module" src="preview-ui.js?v=0.16.0"></script>
 </head>
 <body data-project="sentit">
   <a class="skip" href="#contingut">Ves al contingut</a>
@@ -35,13 +35,13 @@
       </div>
     </div>
   </header>
-  <main id="contingut" class="print-study of-print-shell" data-print-study data-format="{&quot;font&quot;:&quot;serif&quot;,&quot;size&quot;:12,&quot;leading&quot;:1.6,&quot;spacing&quot;:7,&quot;marginTop&quot;:15,&quot;marginRight&quot;:17,&quot;marginBottom&quot;:12,&quot;marginLeft&quot;:17}" tabindex="-1">
+  <main id="contingut" class="print-study of-print-shell" data-print-study data-format="{&quot;font&quot;:&quot;serif&quot;,&quot;size&quot;:12,&quot;leading&quot;:1.6,&quot;spacing&quot;:7,&quot;marginTop&quot;:15,&quot;marginRight&quot;:15,&quot;marginBottom&quot;:15,&quot;marginLeft&quot;:15}" tabindex="-1">
     <div class="of-print-layout study-layout">
       <aside class="study-panel study-format" aria-labelledby="study-format-title">
         <div class="study-panel-heading"><h2 id="study-format-title" data-t="format">Format del full</h2><button type="reset" form="study-fields" data-t="reset">Restableix</button></div>
         <form id="study-fields" class="study-controls">
           <details open><summary data-t="text">Text i tipografia</summary>
-            <div class="of-print-controls" data-print-group="text"><label class="of-print-field"><span data-t="sheetFont">Tipografia</span><select name="font"><option value="serif">Georgia</option><option value="sans">Arial</option><option value="verdana">Verdana</option></select></label>
+            <div class="of-print-controls" data-print-group="text"><label class="of-print-field of-print-font"><span data-t="sheetFont">Tipografia</span><select name="font"><option value="serif">Georgia</option><option value="sans">Arial</option><option value="verdana">Verdana</option></select></label>
 <label class="of-print-field of-print-range">
       <span class="of-print-label"><span data-t="sheetSize">Cos de lletra</span><output data-value="size"></output></span>
       <input type="range" name="size" min="10" max="20" step="1" data-unit="pt">
@@ -58,20 +58,20 @@
           <details><summary data-t="margins">Marges del full</summary>
             <div class="of-print-controls" data-print-group="margins"><label class="of-print-field of-print-range">
       <span class="of-print-label"><span data-t="sheetMarginTop">Superior</span><output data-value="marginTop"></output></span>
-      <input type="range" name="marginTop" min="8" max="32" step="1" data-unit="mm">
+      <input type="range" name="marginTop" min="8" max="32" step="1" data-unit="mm" data-of-print-margin value="15">
     </label>
 <label class="of-print-field of-print-range">
       <span class="of-print-label"><span data-t="sheetMarginRight">Dret</span><output data-value="marginRight"></output></span>
-      <input type="range" name="marginRight" min="8" max="32" step="1" data-unit="mm">
+      <input type="range" name="marginRight" min="8" max="32" step="1" data-unit="mm" data-of-print-margin value="15">
     </label>
 <label class="of-print-field of-print-range">
       <span class="of-print-label"><span data-t="sheetMarginBottom">Inferior</span><output data-value="marginBottom"></output></span>
-      <input type="range" name="marginBottom" min="8" max="32" step="1" data-unit="mm">
+      <input type="range" name="marginBottom" min="8" max="32" step="1" data-unit="mm" data-of-print-margin value="15">
     </label>
 <label class="of-print-field of-print-range">
       <span class="of-print-label"><span data-t="sheetMarginLeft">Esquerre</span><output data-value="marginLeft"></output></span>
-      <input type="range" name="marginLeft" min="8" max="32" step="1" data-unit="mm">
-    </label></div>
+      <input type="range" name="marginLeft" min="8" max="32" step="1" data-unit="mm" data-of-print-margin value="15">
+    </label><button type="button" class="of-print-margin-reset" data-of-print-margin-reset data-t="resetMargins">Restableix els marges</button></div>
           </details>
         </form>
         <div class="study-print-action" data-of-print-actions><button type="button" data-study-print data-t="print">Imprimeix</button></div>
@@ -146,7 +146,7 @@
       <p class="footer-context" id="footer-motto"></p>
       <a class="of-signature" href="https://ortogra.fi/" aria-label="ortogra.fi"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="28" r="14"/><path d="m27 9 7-6"/></svg><span>ortogra<span class="accent">.</span>fi</span></a>
       <div class="of-footer-tools">
-          <button type="button" class="of-footer-action" id="changes-open" aria-haspopup="dialog" aria-controls="changes" aria-label="v0.15.0 · Historial de versions" title="Historial de versions"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span class="of-footer-label">v0.15.0</span></button>
+          <button type="button" class="of-footer-action" id="changes-open" aria-haspopup="dialog" aria-controls="changes" aria-label="v0.16.0 · Historial de versions" title="Historial de versions"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span class="of-footer-label">v0.16.0</span></button>
           <button type="button" class="of-footer-action" id="license-open" aria-haspopup="dialog" aria-controls="project-license" aria-label="Llicència" title="Llicència"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg><span class="of-footer-label" data-message="license">Llicència</span></button>
           <a class="of-footer-action" href="https://github.com/aaronFortuno/sentit" target="_blank" rel="noopener noreferrer" aria-label="Repositori" title="Repositori"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></svg><span class="of-footer-label" data-message="repo">Repositori</span></a>
           <button type="button" class="of-footer-action" id="support-open" aria-haspopup="dialog" aria-controls="support" aria-label="V4V · Value for Value" title="Value for Value"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg><span class="of-footer-label">V4V</span></button>
