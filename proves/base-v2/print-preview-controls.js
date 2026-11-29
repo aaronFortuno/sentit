@@ -35,12 +35,12 @@ export function documentModes({ worksheetId, answersId } = {}) {
 
 export function reportFlag(dialog, { id } = {}) {
   const flag = icon('<path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/>');
-  return `<button type="button" class="of-preview-icon" data-of-report data-of-preview-label="report" aria-label="Notifica un error" title="Notifica un error" aria-haspopup="dialog" aria-controls="${dialog}"${id ? ` id="${id}"` : ''}>${flag}</button>`;
+  return `<button type="button" class="of-preview-icon" data-of-report data-of-preview-label="report" aria-label="Notifica un error" aria-haspopup="dialog" aria-controls="${dialog}"${id ? ` id="${id}"` : ''}>${flag}</button>`;
 }
 
 export function zoomTools(classes = '') {
   return `<div class="of-preview-zoom${classes ? ` ${classes}` : ''}" data-of-preview-label="zoom" role="group" aria-label="${controls.ca.zoom}">
-    ${Object.entries(zoomIcons).map(([key, symbol]) => `<button type="button" class="of-preview-icon" data-zoom="${key}" data-of-preview-label="${key}" aria-label="${controls.ca[key]}" title="${controls.ca[key]}">${symbol}</button>`).join('\n')}
+    ${Object.entries(zoomIcons).map(([key, symbol]) => `<button type="button" class="of-preview-icon" data-zoom="${key}" data-of-preview-label="${key}" aria-label="${controls.ca[key]}">${symbol}</button>`).join('\n')}
     <output class="of-sr-only" data-of-preview-label="zoomValue" aria-label="${controls.ca.zoomValue}">100 %</output>
   </div>`;
 }
@@ -53,7 +53,6 @@ export function localisePreviewControls(root, locale) {
     const key = control.dataset.ofPreviewLabel;
     const label = copy[key] ?? back[key];
     control.setAttribute('aria-label', label);
-    if (control.matches('button:not(.of-preview-back)')) control.title = label;
   }
 }
 

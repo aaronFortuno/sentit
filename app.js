@@ -1,6 +1,7 @@
+import { mountTooltips } from './ortografi-base/tooltips.js?v=0.15.0';
 import { mountGalleryHelp, mountGallerySearch } from './ortografi-base/gallery-controls.js?v=0.9.0';
 import { createLanguagePreference, createThemePreference } from './ortografi-base/interface-preferences.js?v=0.10.0';
-import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, previewBack, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.14.1';
+import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, previewBack, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.15.0';
 import { mountPreviewZoom } from './ortografi-base/preview-zoom.js?v=0.12.0';
 import { mountAudioRate } from './ortografi-base/audio-rate.js?v=0.13.0';
 import { printFields, syncPrintRange } from './ortografi-base/print-controls.js?v=0.11.0';
@@ -804,3 +805,5 @@ mountGalleryHelp(byId('help-dialog'), byId('help-open'), () => localiseGalleryHe
 mountLicense(document.getElementById('project-license'), document.getElementById('license-open'));
 
 mountChangelog(document.getElementById('changes'), document.querySelector('[data-of-release="changes"]'), { onOpen: () => track('consulta_canvis') });
+
+mountTooltips();

@@ -2,6 +2,8 @@
 
 ## Pendent de publicar
 
+- Les ajudes emergents del pilot comparteixen el tema, l’espaiat i el retard de 750 ms.
+
 - La capçalera del maquetador fa servir la fletxa de retorn compartida, amb una etiqueta emergent just abans del títol del material.
 
 - El pilot incorpora el selector compartit de velocitat de la locució al lateral d’àudio, entre els ajustos de sessió i la sintonia.

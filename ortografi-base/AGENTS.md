@@ -5,6 +5,7 @@
 - Quan dos projectes ofereixen la mateixa funció, fes servir el mateix component i els estils de la base. Hi queden definits la tipografia, les dimensions, els espaiats i els estats del control.
 - Defineix també a la base com funciona el control. En un ajust numèric, això inclou el tipus de control, la unitat, el valor per defecte, el mínim, el màxim, el pas, el valor que es mostra i el comportament en restablir-lo. Quan s’acordin, els projectes nous i les integracions els han de prendre de la base.
 - Cada projecte decideix quins controls propis necessita i en quin ordre els ofereix. Si una activitat requereix valors diferents per a un control compartit, documenta el motiu i aplica la variant a través del mateix component.
+- Munta `mountTooltips()` un cop per pàgina. Les etiquetes accessibles i les descripcions també alimenten l’ajuda visual. Fes servir `data-of-tooltip` per donar un text específic i `data-of-tooltip-trigger` per als botons dedicats a obrir una ajuda. La base fixa el retard, el tema, la col·locació i l’animació.
 
 ## Galeria i preferències
 
