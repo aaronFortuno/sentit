@@ -1,4 +1,4 @@
-import { galleryLabels } from './gallery-controls.js?v=0.16.0';
+import { galleryLabels } from './gallery-controls.js?v=0.16.1';
 
 export const projectNames = {
   trama: 'Trama',

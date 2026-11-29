@@ -2,6 +2,8 @@
 
 ## Pendent de publicar
 
+- La capçalera i el peu mantenen la mateixa amplada en passar de la galeria al maquetador.
+
 - El pilot aplica els marges A4 comuns de 15 mm i permet restablir els quatre marges per separat de la resta del maquetat.
 
 - Les ajudes emergents del pilot comparteixen el tema, l’espaiat i el retard de 750 ms.

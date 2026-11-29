@@ -1,5 +1,4 @@
 :root {
-  --of-gallery-width: 1800px;
   --of-gallery-gutter: clamp(12px, 1.35vw, 24px);
   --of-gallery-sidebar: clamp(224px, 19.5vw, 272px);
   --of-gallery-gap: clamp(13px, 1.7vw, 23px);
@@ -13,12 +12,10 @@
 
 .of-gallery-shell {
   box-sizing: border-box;
-  width: min(100%, var(--of-gallery-width));
+  width: min(100%, var(--of-shell-width));
   margin-inline: auto;
   padding-inline: var(--of-gallery-gutter);
 }
-
-body:has(.of-gallery-shell:not([hidden])) { --of-shell-width: var(--of-gallery-width); }
 
 .of-gallery-layout {
   display: grid;

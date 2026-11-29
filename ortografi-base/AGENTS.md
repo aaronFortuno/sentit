@@ -9,6 +9,7 @@
 
 ## Galeria i preferències
 
+- La capçalera, el peu, la galeria i el maquetador comparteixen el límit d’amplada de `shell.css`. Mantén els marges laterals de la capçalera i del peu quan canvia la vista o apareix una barra de desplaçament.
 - Mantén l’amplada mínima del pilot de Trama, `--of-card-min: 224px`, com a mida comuna de les targetes de catàleg. En pantalles més estretes la targeta pot ocupar tota l’amplada disponible. El contingut de cada projecte determina l’alçada.
 - Desa el tema i l’idioma de la interfície per projecte. Recupera una tria desada vàlida abans de deduir cap valor inicial. A la primera visita, desa el tema clar o fosc del sistema i el primer idioma del navegador que l’eina admeti. Fes servir el català si no hi ha cap coincidència.
 - Mantén el valor desat fins que l’usuari el canviï manualment. L’idioma dels materials es gestiona per separat. Quan migres una aplicació a la base, conserva les claus de preferències que ja fa servir.
