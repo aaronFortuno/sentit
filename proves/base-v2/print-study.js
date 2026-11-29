@@ -1,8 +1,8 @@
-import { syncPrintRange } from './print-controls.js?v=0.14.1';
-import { localisePreviewControls, mountDocumentModes, placePreviewPrintActions } from './print-preview-controls.js?v=0.14.1';
-import { mountPreviewZoom } from './preview-zoom.js?v=0.14.1';
-import { mountDialog } from './dialog.js?v=0.14.1';
-import { getStudyMaterial, studyLink } from './study-materials.js?v=0.14.1';
+import { syncPrintRange } from './print-controls.js?v=0.15.0';
+import { localisePreviewControls, mountDocumentModes, placePreviewPrintActions } from './print-preview-controls.js?v=0.15.0';
+import { mountPreviewZoom } from './preview-zoom.js?v=0.15.0';
+import { mountDialog } from './dialog.js?v=0.15.0';
+import { getStudyMaterial, studyLink } from './study-materials.js?v=0.15.0';
 
 const copy = {
   ca: { format: 'Format del full', text: 'Text i tipografia', margins: 'Marges del full', reset: 'Restableix', print: 'Imprimeix', report: 'Notifica un error', close: 'Tanca', preview: 'Vista prèvia A4', content: 'Contingut', audio: 'Àudio', sample: 'Material de prova de la v2.', listen: 'Obre la sessió d’escolta', audioStudy: 'Prova els controls d’àudio', sheetFont: 'Tipografia', sheetSize: 'Cos de lletra', sheetLeading: 'Interlineat', sheetSpacing: 'Espaiat', sheetMarginTop: 'Superior', sheetMarginRight: 'Dret', sheetMarginBottom: 'Inferior', sheetMarginLeft: 'Esquerre' },
