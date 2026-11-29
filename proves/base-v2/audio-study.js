@@ -1,4 +1,4 @@
-import { createThemePreference } from './interface-preferences.js?v=0.14.0';
+import { createThemePreference } from './interface-preferences.js?v=0.14.1';
 
 export function mountStudyTheme() {
   const { project } = document.body.dataset;

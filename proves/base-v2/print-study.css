@@ -10,10 +10,9 @@ body:has(.print-study) { block-size: 100dvh; min-block-size: 0; }
 .study-preview { display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .study-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-block-size: 48px; padding: 10px 12px; border-block-end: 1px solid var(--of-border); }
 .study-panel-heading h1, .study-panel-heading h2 { margin: 0; font: 400 1.18rem/1.25 var(--of-title-font); }
-.study-panel-heading a, .study-panel-heading button { font-size: .77rem; }
+.study-panel-heading button { font-size: .77rem; }
 .study-panel-heading > button { padding: 4px 0; border: 0; background: transparent; text-decoration: underline; text-underline-offset: 3px; }
-.study-preview-heading a { color: var(--of-muted); text-underline-offset: 3px; }
-.study-preview-heading h1 { margin-block-start: 4px; }
+.study-preview-heading h1 { min-inline-size: 0; overflow-wrap: anywhere; }
 .study-controls { min-block-size: 0; padding: 10px 12px; overflow: auto; scrollbar-gutter: stable; color: var(--of-text); font-size: .86rem; }
 .study-controls details + details { margin-block-start: 10px; padding-block-start: 10px; border-block-start: 1px solid var(--of-border); }
 .study-controls summary { cursor: pointer; font-weight: 650; }

@@ -6,12 +6,12 @@
   <meta name="robots" content="noindex">
   <title>Sentit · Prova de la base comuna</title>
   <link rel="icon" href="../../assets/sentit.svg">
-  <link rel="stylesheet" href="preview.css?v=0.14.0">
-  <link rel="stylesheet" href="shell.css?v=0.14.0">
-  <link rel="stylesheet" href="gallery.css?v=0.14.0">
-  <link rel="stylesheet" href="gallery-preview.css?v=0.14.0">
-  <link rel="stylesheet" href="print-studio.css?v=0.14.0"><link rel="stylesheet" href="print-study.css?v=0.14.0">
-  <script type="module" src="preview-ui.js?v=0.14.0"></script>
+  <link rel="stylesheet" href="preview.css?v=0.14.1">
+  <link rel="stylesheet" href="shell.css?v=0.14.1">
+  <link rel="stylesheet" href="gallery.css?v=0.14.1">
+  <link rel="stylesheet" href="gallery-preview.css?v=0.14.1">
+  <link rel="stylesheet" href="print-studio.css?v=0.14.1"><link rel="stylesheet" href="print-study.css?v=0.14.1">
+  <script type="module" src="preview-ui.js?v=0.14.1"></script>
 </head>
 <body data-project="sentit">
   <a class="skip" href="#contingut">Ves al contingut</a>
@@ -78,7 +78,10 @@
       </aside>
       <section class="study-preview" aria-labelledby="study-title">
         <div class="study-panel-heading study-preview-heading">
-          <div><a href="./" data-t="back">Torna al catàleg</a><h1 id="study-title" lang="ca" data-material-field="title">Material de prova</h1></div>
+          <div class="of-preview-title-row">
+            <a href="./" class="of-preview-icon of-preview-back" data-of-preview-label="backCatalog" aria-label="Torna al catàleg"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7M5 12h14"/></svg></a>
+            <h1 id="study-title" lang="ca" data-material-field="title">Material de prova</h1>
+          </div>
           <div class="of-preview-head-actions">
             <div class="of-preview-modes" data-of-preview-label="document" role="group" aria-label="Document">
     <button type="button" data-of-preview-mode="worksheet" aria-pressed="true">Fitxa</button>
@@ -143,7 +146,7 @@
       <p class="footer-context" id="footer-motto"></p>
       <a class="of-signature" href="https://ortogra.fi/" aria-label="ortogra.fi"><svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="22" cy="28" r="14"/><path d="m27 9 7-6"/></svg><span>ortogra<span class="accent">.</span>fi</span></a>
       <div class="of-footer-tools">
-          <button type="button" class="of-footer-action" id="changes-open" aria-haspopup="dialog" aria-controls="changes" aria-label="v0.14.0 · Historial de versions" title="Historial de versions"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span class="of-footer-label">v0.14.0</span></button>
+          <button type="button" class="of-footer-action" id="changes-open" aria-haspopup="dialog" aria-controls="changes" aria-label="v0.14.1 · Historial de versions" title="Historial de versions"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><span class="of-footer-label">v0.14.1</span></button>
           <button type="button" class="of-footer-action" id="license-open" aria-haspopup="dialog" aria-controls="project-license" aria-label="Llicència" title="Llicència"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg><span class="of-footer-label" data-message="license">Llicència</span></button>
           <a class="of-footer-action" href="https://github.com/aaronFortuno/sentit" target="_blank" rel="noopener noreferrer" aria-label="Repositori" title="Repositori"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></svg><span class="of-footer-label" data-message="repo">Repositori</span></a>
           <button type="button" class="of-footer-action" id="support-open" aria-haspopup="dialog" aria-controls="support" aria-label="V4V · Value for Value" title="Value for Value"><svg class="of-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></svg><span class="of-footer-label">V4V</span></button>

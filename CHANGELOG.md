@@ -2,6 +2,8 @@
 
 ## Pendent de publicar
 
+- La capçalera del maquetador fa servir la fletxa de retorn compartida, amb una etiqueta emergent just abans del títol del material.
+
 - El pilot incorpora el selector compartit de velocitat de la locució al lateral d’àudio, entre els ajustos de sessió i la sintonia.
 
 - El visor situa el selector de fitxa i solucionari i la bandera de notificació a la capçalera. El zoom és a sota a la dreta i es pot imprimir des del lateral esquerre o sota el visor en pantalles estretes.

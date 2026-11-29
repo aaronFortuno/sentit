@@ -1,6 +1,6 @@
 import { mountGalleryHelp, mountGallerySearch } from './ortografi-base/gallery-controls.js?v=0.9.0';
 import { createLanguagePreference, createThemePreference } from './ortografi-base/interface-preferences.js?v=0.10.0';
-import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.12.0';
+import { documentModes, localisePreviewControls, mountDocumentModes, mountPreviewReport, placePreviewPrintActions, previewBack, reportFlag, zoomTools } from './ortografi-base/print-preview-controls.js?v=0.14.1';
 import { mountPreviewZoom } from './ortografi-base/preview-zoom.js?v=0.12.0';
 import { mountAudioRate } from './ortografi-base/audio-rate.js?v=0.13.0';
 import { printFields, syncPrintRange } from './ortografi-base/print-controls.js?v=0.11.0';
@@ -77,6 +77,7 @@ byId('audio-jingle-choice').replaceChildren(...sessionJingles.map(jingle => {
 }));
 const paper = byId('paper');
 const workspace = byId('workspace');
+workspace.querySelector('.of-preview-title-row').insertAdjacentHTML('afterbegin', previewBack({ id: 'back-catalog' }));
 const previewActions = workspace.querySelector('.of-preview-head-actions');
 previewActions.innerHTML = documentModes({ worksheetId: 'worksheet-mode', answersId: 'answers-mode' })
   + reportFlag('error-report-dialog', { id: 'report-error' });
@@ -158,7 +159,6 @@ const icons = {
   copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
   play: '<path d="m7 4 14 8-14 8Z"/>',
   pause: '<path d="M9 4H6v16h3zm9 0h-3v16h3z"/>',
-  'arrow-left': '<path d="m12 19-7-7 7-7M5 12h14"/>',
   'arrow-up': '<path d="m5 12 7-7 7 7M12 5v14"/>',
   'arrow-down': '<path d="m5 12 7 7 7-7M12 5v14"/>',
   grip: '<circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/>',

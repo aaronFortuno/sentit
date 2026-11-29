@@ -1,5 +1,11 @@
 # Base d’ortogra.fi
 
+## Controls compartits
+
+- Quan dos projectes ofereixen la mateixa funció, fes servir el mateix component i els estils de la base. Hi queden definits la tipografia, les dimensions, els espaiats i els estats del control.
+- Defineix també a la base com funciona el control. En un ajust numèric, això inclou el tipus de control, la unitat, el valor per defecte, el mínim, el màxim, el pas, el valor que es mostra i el comportament en restablir-lo. Quan s’acordin, els projectes nous i les integracions els han de prendre de la base.
+- Cada projecte decideix quins controls propis necessita i en quin ordre els ofereix. Si una activitat requereix valors diferents per a un control compartit, documenta el motiu i aplica la variant a través del mateix component.
+
 ## Galeria i preferències
 
 - Mantén l’amplada mínima del pilot de Trama, `--of-card-min: 224px`, com a mida comuna de les targetes de catàleg. En pantalles més estretes la targeta pot ocupar tota l’amplada disponible. El contingut de cada projecte determina l’alçada.
@@ -12,6 +18,7 @@
 - Fes servir `printFields` per mantenir l’ordre de la tipografia, el cos de lletra, l’interlineat i l’espaiat. A sota, agrupa els marges en l’ordre superior, dret, inferior i esquerre.
 - Mantén el format i les claus dels ajustos desats. En afegir un control, aplica als maquetats antics el valor que ja feia servir el projecte. La vista prèvia i el document imprès comparteixen els valors de cada fitxa.
 - Situa el selector «Fitxa / Solucionari» a la capçalera de la vista prèvia, amb la bandera a la dreta dels controls. El zoom queda a la cantonada inferior dreta del visor. Situa l’acció d’imprimir al peu del lateral de format en escriptori i sota el visor en pantalles estretes.
+- Posa la fletxa de retorn just abans del títol del material. Fes servir `previewBack` per compartir la icona i l’etiqueta emergent, visible en passar-hi el ratolí o en arribar-hi amb el teclat. L’etiqueta indica la destinació.
 - Connecta la bandera al formulari de notificació del material obert. Si el visor mostra el solucionari, preselecciona la categoria corresponent. Mantén els avisos específics al costat de la pregunta o del reproductor, si escau.
 
 ## Àudio
@@ -19,6 +26,11 @@
 - Al maquetador, situa Àudio al lateral dret. En pantalles estretes, dona-hi accés amb un control «Àudio» abans del visor.
 - Ordena les accions de compartir, la seqüència de l’activitat, la velocitat de la locució, les opcions pròpies i la preescolta. Mostra cadascun dels grups quan l’activitat el necessita.
 - Fes servir `mountAudioRate` per a la velocitat. Cada eina hi passa els valors que admet i els aplica al seu reproductor. Els temps d’espera s’expressen en segons reals o amb els perfils d’escriptura del dictat. La velocitat preserva el to de la veu i s’aplica al clip. En integrar el selector, conserva les velocitats vàlides dels enllaços i els ajustos desats.
+
+## Mostres a /proves/
+
+- Enllaça cada targeta amb el seu material fictici dins del pilot. Conserva el material i els ajustos pertinents en els enllaços entre la fitxa, el maquetador i l’escolta.
+- Fes que les accions del recorregut es puguin provar dins de la mostra. Els avisos del pilot es confirmen localment.
 
 ## Preparació de versions
 
